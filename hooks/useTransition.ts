@@ -45,6 +45,10 @@ export function useTransition(
         animationFrame.current = requestAnimationFrame(startTransition);
       } else {
         tick.current = 1;
+        const distance = (target - offset) * tick.current;
+        Object.keys(transition).forEach((key) => {
+          node.style.setProperty(key, String(offset + distance) + "px");
+        });
         start.current = null;
         if (animationFrame.current) {
           cancelAnimationFrame(animationFrame.current);
